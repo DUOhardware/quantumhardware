@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUO by Quantum Hardware | Don't Pick a Side.</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 1050px; margin: 0 auto; }
+    header { text-align: center; padding: 3rem 1rem 2rem; }
+    .brand { color: var(--accent); font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-size: 3.2rem; margin: 0.4rem 0; letter-spacing: -1px; }
+    .slogan { font-size: 1.35rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .pitch { max-width: 680px; margin: 0 auto 2.5rem; color: #c9d1d9; font-size: 1.05rem; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+    .feat-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; text-align: center; }
+    .feat-box strong { display: block; color: var(--accent); margin-bottom: 0.3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.featured { border-color: var(--accent); box-shadow: 0 0 25px rgba(56, 189, 248, 0.12); }
+    .tier { font-size: 1.4rem; font-weight: 700; }
+    .price { font-size: 2.3rem; font-weight: 800; color: var(--accent); margin: 0.5rem 0 1rem; }
+    .price span { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+    ul { list-style: none; margin-bottom: 1.5rem; }
+    li { padding: 0.45rem 0; border-bottom: 1px solid #21262d; font-size: 0.95rem; }
+    li:last-child { border-bottom: none; }
+    .addons { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 3rem; }
+    .addons h2 { margin-bottom: 1rem; font-size: 1.5rem; }
+    .cta { text-align: center; padding: 2rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    .btn { display: inline-block; background: var(--accent); color: #0d1117; font-weight: 700; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; margin-top: 1rem; }
+    .btn:hover { background: var(--accent-hover); }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Quantum Hardware</div>
+      <h1>DUO</h1>
+      <div class="slogan">Don't Pick a Side.</div>
+      <p class="pitch">
+        Console simplicity meets full PC freedom. Built inside a sleek 12.6L slim living-room chassis, DUO wakes your TV automatically with a single press of your wireless controller and boots straight into Steam Gaming Mode.
+      </p>
+    </header>
+
+    <div class="features">
+      <div class="feat-box"><strong>1-Button TV Wake</strong>Custom internal HDMI-CEC wakes both your PC and TV from the couch.</div>
+      <div class="feat-box"><strong>Console + Desktop</strong>Boots into Steam Gaming Mode, with full Linux desktop mode anytime.</div>
+      <div class="feat-box"><strong>Slim Living-Room Fit</strong>Matte Black or Chalk White chassis—stands vertically or lays flat.</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="tier">DUO Lite</div>
+          <div class="price">$750 <span>all-in</span></div>
+          <ul>
+            <li><strong>Target:</strong> 1080p High / Ultra Gaming</li>
+            <li><strong>CPU:</strong> AMD Ryzen 5 5500 (6-Core)</li>
+            <li><strong>GPU:</strong> RX 6600 / RTX 3060</li>
+            <li><strong>Memory:</strong> 16GB DDR4-3200</li>
+            <li><strong>Storage:</strong> Fast PCIe NVMe SSD</li>
+            <li><strong>Connectivity:</strong> Wi-Fi, Bluetooth &amp; HDMI-CEC</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card featured">
+        <div>
+          <div class="tier">DUO Basic</div>
+          <div class="price">$1,000 <span>all-in</span></div>
+          <ul>
+            <li><strong>Target:</strong> 1080p Ultra / 1440p High</li>
+            <li><strong>CPU:</strong> AMD Ryzen 5 5600 (6-Core)</li>
+            <li><strong>GPU:</strong> Intel Arc B580 12GB</li>
+            <li><strong>Memory:</strong> 16GB DDR4-3200</li>
+            <li><strong>Storage:</strong> 1TB PCIe 4.0 NVMe SSD</li>
+            <li><strong>Connectivity:</strong> Wi-Fi, Bluetooth &amp; HDMI-CEC</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="tier">DUO Pro</div>
+          <div class="price">$1,250 <span>all-in</span></div>
+          <ul>
+            <li><strong>Target:</strong> 1440p Ultra / 4K Upscaled</li>
+            <li><strong>CPU:</strong> AMD Ryzen 5 7500F (AM5 Zen 4)</li>
+            <li><strong>GPU:</strong> RX 7700 XT 12GB / RX 9060 XT 16GB</li>
+            <li><strong>Memory:</strong> 32GB DDR5-6000</li>
+            <li><strong>Storage:</strong> 1TB–2TB PCIe 4.0 NVMe SSD</li>
+            <li><strong>Cooling:</strong> Upgraded Full-Copper Quiet Cooler</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="addons">
+      <h2>Customize Your Build</h2>
+      <ul>
+        <li><strong>Chassis Color &amp; Stance (Free):</strong> Matte Black or Chalk White — Vertical Stand or Horizontal Feet</li>
+        <li><strong>2TB Storage Expansion (+$80):</strong> Double your game library capacity</li>
+        <li><strong>Whisper-Quiet Copper Cooler (+$45):</strong> Thermalright AXP90-X53 (included free on DUO Pro)</li>
+        <li><strong>Instant-Wake Controller Bundle (+$55):</strong> Pre-paired 2.4GHz wireless controller + receiver</li>
+        <li><strong>Windows 11 Dual-Boot (+$30):</strong> Switch between Steam Gaming Mode and Windows anytime</li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <h2>Ready to Order Your DUO?</h2>
+      <p style="color: var(--muted); margin-top: 0.5rem;">Choose your tier, chassis color, and add-ons—built and tuned to order.</p>
+      <a class="btn" href="mailto:youremail@https://example.com">Request a Build</a>
+    </div>
+
+    <footer>
+      DUO by Quantum Hardware &bull; Custom Living-Room Gaming Systems
+    </footer>
+  </div>
+</body>
+</html>
