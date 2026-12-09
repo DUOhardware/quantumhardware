@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUO by Quantum Hardware — Don't Pick a Side.</title>
+<style>
+  :root {
+    --bg-dark: #0a0b0e;
+    --bg-card: #12141a;
+    --bg-card-hover: #181b23;
+    --border-subtle: #232734;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --console-green: #10b981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 11, 14, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  .brand-badge {
+    background: var(--accent-gradient);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .brand span.sub {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  nav a:hover { color: #fff; }
+
+  .btn-primary {
+    background: var(--accent-gradient);
+    color: #fff;
+    padding: 0.65rem 1.35rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    padding: 0.65rem 1.35rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.08);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 5rem 5% 4rem;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    color: #c4b5fd;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 .gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1.12rem;
+    max-width: 560px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1.5rem;
+  }
+
+  .stat-item h4 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .stat-item p {
+    font-size: 0.82rem;
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+    /* Interactive Fractal Design Ridge Showcase */
+    .showcase-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .console-stage {
+      height: 330px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, #1c2438 0%, #0b0e15 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    /* Floor shadow underneath the Ridge */
+    .stage-floor {
+      position: absolute;
+      bottom: 28px;
+      width: 240px;
+      height: 18px;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    /* Realistic Fractal Design Ridge SVG-like CSS Architecture */
+    .ridge-unit {
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Vertical Orientation (374mm H x 110mm W proportions -> 246px x 76px) */
+    .ridge-unit.vertical {
+      width: 76px;
+      height: 248px;
+    }
+
+    /* Horizontal Orientation (95mm H x 360mm W proportions -> 76px x 248px) */
+    .ridge-unit.horizontal {
+      width: 256px;
+      height: 76px;
+    }
+
+    /* Outer Aluminum/Steel Frame Shell */
+    .ridge-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      transition: all 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Chalk White Theme */
+    .ridge-unit.chalk .ridge-shell {
+      background: linear-gradient(160deg, #fafaf8 0%, #e4e4df 100%);
+      border: 2px solid #ffffff;
+      box-shadow:
+        0 20px 38px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Matte Black Theme */
+    .ridge-unit.black .ridge-shell {
+      background: linear-gradient(160deg, #262a34 0%, #13151b 100%);
+      border: 2px solid #353b48;
+      box-shadow:
+        0 22px 42px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.14),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Woven Fabric Front Fascia (Signature Fractal Ridge Look) */
+    .ridge-fabric {
+      position: absolute;
+      inset: 5px;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .ridge-unit.chalk .ridge-fabric {
+      background-color: #d6d5cf;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(130, 130, 124, 0.18) 0px, rgba(130, 130, 124, 0.18) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0px, rgba(255, 255, 255, 0.45) 1px, transparent 1px, transparent 3px);
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .ridge-unit.black .ridge-fabric {
+      background-color: #1a1d24;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0px, rgba(0, 0, 0, 0.45) 1px, transparent 1px, transparent 3px);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Subtle Center Split Seam on Ridge Front Panel */
+    .ridge-seam {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.22);
+      transition: all 0.4s ease;
+    }
+
+    .vertical .ridge-seam {
+      width: 100%;
+      height: 1px;
+      top: 50%;
+      left: 0;
+    }
+
+    .horizontal .ridge-seam {
+      height: 100%;
+      width: 1px;
+      left: 50%;
+      top: 0;
+    }
+
+    /* Signature Fractal Ridge Front I/O & Power Button Stack */
+    .ridge-io {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      z-index: 3;
+    }
+
+    .vertical .ridge-io {
+      bottom: 28px;
+      flex-direction: column;
+    }
+
+    .horizontal .ridge-io {
+      left: 28px;
+      flex-direction: row;
+    }
+
+    .io-power-btn {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(120, 128, 140, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .io-power-ring {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.2px solid var(--led-color, #38bdf8);
+      box-shadow: 0 0 6px var(--led-color, #38bdf8);
+    }
+
+    .io-port-usbc {
+      width: 7px;
+      height: 3px;
+      border-radius: 2px;
+      background: #0f1116;
+      border: 0.5px solid rgba(150, 155, 165, 0.5);
+    }
+
+    .io-port-usba {
+      width: 9px;
+      height: 4px;
+      border-radius: 1px;
+      background: #0f1116;
+      border: 0.5px solid rgba(150, 155, 165, 0.5);
+    }
+
+    .io-port-audio {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #0f1116;
+      border: 0.5px solid rgba(150, 155, 165, 0.5);
+    }
+
+    /* Signature Fractal Ridge Front LED Bar */
+    .ridge-led-bar {
+      position: absolute;
+      background: var(--led-color, #38bdf8);
+      box-shadow:
+        0 0 10px var(--led-color, #38bdf8),
+        0 0 22px var(--led-color, #38bdf8);
+      border-radius: 99px;
+      z-index: 4;
+      transition: all 0.3s ease;
+    }
+
+    .vertical .ridge-led-bar {
+      bottom: 13px;
+      width: 34px;
+      height: 3px;
+    }
+
+    .horizontal .ridge-led-bar {
+      left: 13px;
+      width: 3px;
+      height: 34px;
+    }
+
+    /* Signature Ridge Base Stand (Vertical) vs Low-Profile Media Feet (Horizontal) */
+    .ridge-base-stand {
+      position: absolute;
+      transition: all 0.4s ease;
+      z-index: 1;
+    }
+
+    .vertical .ridge-base-stand {
+      bottom: -11px;
+      width: 94px;
+      height: 11px;
+      border-radius: 3px 3px 5px 5px;
+    }
+
+    .ridge-unit.chalk.vertical .ridge-base-stand {
+      background: linear-gradient(180deg, #e5e5e0, #c8c8c2);
+      border: 1px solid #ffffff;
+    }
+
+    .ridge-unit.black.vertical .ridge-base-stand {
+      background: linear-gradient(180deg, #272b35, #14171d);
+      border: 1px solid #383e4c;
+    }
+
+    .horizontal .ridge-base-stand {
+      bottom: -6px;
+      width: 216px;
+      height: 6px;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .horizontal .ridge-base-stand::before,
+    .horizontal .ridge-base-stand::after {
+      content: "";
+      width: 26px;
+      height: 6px;
+      border-radius: 0 0 4px 4px;
+      background: #2c313c;
+    }
+
+    /* Side Vent Perforation Hint */
+    .ridge-side-lip {
+      position: absolute;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .vertical .ridge-side-lip {
+      right: -7px;
+      top: 12px;
+      bottom: 12px;
+      width: 6px;
+      border-radius: 0 4px 4px 0;
+      background-image: radial-gradient(rgba(150, 160, 175, 0.45) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+
+    .horizontal .ridge-side-lip {
+      top: -7px;
+      left: 12px;
+      right: 12px;
+      height: 6px;
+      border-radius: 4px 4px 0 0;
+      background-image: radial-gradient(rgba(150, 160, 175, 0.45) 1px, transparent 0);
+      background-size: 3px 3px;
+    }
+
+    .stage-caption {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(9, 11, 16, 0.7);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .showcase-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .led-swatches {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 2px;
+    }
+
+    .swatch-list {
+      display: flex;
+      gap: 10px;
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .swatch:hover, .swatch.active {
+      transform: scale(1.18);
+      border-color: #fff;
+    }
+
+  /* Section Shared */
+  section {
+    padding: 4.5rem 5%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 3rem;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  /* Bazzite OS Feature Section */
+  .os-showcase {
+    background: linear-gradient(145deg, #131620 0%, #0f1117 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 2.75rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .os-badge-row {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .os-chip {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .os-chip.blue {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+  }
+
+  .os-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .os-card {
+    background: #0b0d12;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+
+  .os-card h4 {
+    font-size: 0.98rem;
+    margin-bottom: 0.35rem;
+    color: #fff;
+  }
+
+  .os-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  /* Tier Cards — 3 Columns for Lite, Basic, Pro */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .tier-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-4px);
+    border-color: #3f4659;
+  }
+
+  .tier-card.featured {
+    border-color: var(--accent-purple);
+    background: linear-gradient(180deg, rgba(139, 92, 246, 0.08) 0%, var(--bg-card) 45%);
+  }
+
+  .popular-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--accent-gradient);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  .tier-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+
+  .tier-target {
+    color: #a78bfa;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+  }
+
+  .tier-price {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .tier-price span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .tier-breakdown {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 1.35rem;
+  }
+
+  .spec-list {
+    list-style: none;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+  }
+
+  .spec-list li {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .spec-list li span.label {
+    color: var(--text-muted);
+  }
+
+  .spec-list li span.val {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* Estimated Game Benchmarks */
+  .bench-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .bench-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .bench-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+  }
+
+  .bench-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    gap: 0.5rem;
+  }
+
+  .bench-game {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .bench-preset {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .bench-row {
+    margin-bottom: 0.75rem;
+  }
+
+  .bench-row:last-child { margin-bottom: 0; }
+
+  .bench-row-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .bench-tier-label {
+    color: #d1d5db;
+    font-weight: 600;
+  }
+
+  .bench-fps {
+    font-weight: 800;
+    color: #fff;
+  }
+
+  .bench-track {
+    width: 100%;
+    height: 8px;
+    background: #0a0b0e;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .bench-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fill-lite { background: #60a5fa; }
+  .fill-basic { background: #34d399; }
+  .fill-pro { background: var(--accent-gradient); }
+
+  .bench-note {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Full Spec Matrix Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    background: var(--bg-card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 0.95rem 1.2rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  th {
+    background: #161922;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  td:first-child {
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 22%;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .checkpoint-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .checkpoint-card {
+    background: #0e1015;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.15rem;
+    font-size: 0.85rem;
+  }
+
+  .checkpoint-card strong {
+    display: block;
+    color: #e5e7eb;
+    margin-bottom: 0.25rem;
+  }
+
+  .checkpoint-card span {
+    color: var(--text-muted);
+  }
+
+  /* Configurator */
+  .configurator-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+  }
+
+  .config-group {
+    margin-bottom: 1.75rem;
+  }
+
+  .config-group h3 {
+    font-size: 1rem;
+    margin-bottom: 0.85rem;
+    color: #e5e7eb;
+  }
+
+  .option-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .option-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .option-card {
+    background: #0d0f14;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .option-card.selected {
+    border-color: var(--accent-blue);
+    background: rgba(59, 130, 246, 0.1);
+  }
+
+  .option-card .opt-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .option-card .opt-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .addon-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0d0f14;
+    border: 1px solid var(--border-subtle);
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 0.65rem;
+    cursor: pointer;
+    gap: 1rem;
+  }
+
+  .addon-item input {
+    accent-color: var(--accent-blue);
+    width: 18px;
+    height: 18px;
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .addon-sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .summary-panel {
+    background: #0d0f14;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    gap: 0.75rem;
+  }
+
+  .summary-line span:last-child, .summary-line strong {
+    text-align: right;
+    color: #e5e7eb;
+  }
+
+  .summary-total {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .summary-total .price {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  /* Add-on Cards */
+  .addon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+
+  .info-card .tag {
+    color: var(--console-green);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.35rem;
+    display: block;
+  }
+
+  .info-card h4 {
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .info-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 3rem 5%;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero, .os-showcase, .tier-grid, .bench-grid, .configurator-box, .addon-grid, .checkpoint-grid {
+      grid-template-columns: 1fr;
+    }
+    .os-feature-grid, .option-grid-2, .option-grid-3 {
+      grid-template-columns: 1fr;
+    }
+    .preset-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">DUO</span>
+    <div>QUANTUM HARDWARE <span class="sub">| Slim Living-Room Bazzite Consoles</span></div>
+  </div>
+  <nav>
+    <a href="#bazzite">Bazzite OS</a>
+    <a href="#lineup">Lineup</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#specs">Full Specs</a>
+    <a href="#configure">Configure</a>
+  </nav>
+  <a href="#configure" class="btn-primary">Build Your DUO</a>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="pill-tag">Powered by Bazzite &amp; SteamOS • Fractal Design Ridge 12.6L</div>
+    <h1>Don't Pick a Side.<br><span class="gradient-text">Console Ease. PC Power.</span></h1>
+    <p>
+      Slim living-room Bazzite consoles housed in the Fractal Design Ridge with all-in out-the-door pricing. Boot straight into a 4K controller-first Steam Gaming Mode with HDMI-CEC TV wake and our custom 65mm recessed GPU setback mod—or switch to a full desktop in one click.
+    </p>
+    <div class="hero-actions">
+      <a href="#configure" class="btn-primary">Configure Your DUO — From $750</a>
+      <a href="#benchmarks" class="btn-outline">View Game FPS</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <h4>12.6 Liters</h4>
+        <p>Fractal Design Ridge (Black or White)</p>
+      </div>
+      <div class="stat-item">
+        <h4>4K@120Hz CEC</h4>
+        <p>Recessed GPU setback + rear HDMI</p>
+      </div>
+      <div class="stat-item">
+        <h4>All-In Pricing</h4>
+        <p>Includes $125 build &amp; thermal test</p>
+      </div>
+    </div>
+  </div>
+
+      <!-- Interactive Fractal Design Ridge Preview -->
+      <div class="showcase-card">
+        <div class="console-stage">
+          <div class="stage-caption" id="stageLabel">Fractal Design Ridge • Chalk White • Vertical</div>
+          <div class="stage-floor"></div>
+
+          <div id="chassisPreview" class="ridge-unit chalk vertical" style="--led-color: #38bdf8;">
+            <div class="ridge-shell">
+              <div class="ridge-fabric">
+                <div class="ridge-seam"></div>
+              </div>
+              <div class="ridge-io">
+                <div class="io-power-btn" title="Power Button"><div class="io-power-ring"></div></div>
+                <div class="io-port-usbc" title="USB-C"></div>
+                <div class="io-port-usba" title="USB 3.0"></div>
+                <div class="io-port-usba" title="USB 3.0"></div>
+                <div class="io-port-audio" title="Audio Combo Jack"></div>
+              </div>
+              <div class="ridge-led-bar" title="Decky Loader Addressable Front LED Bar"></div>
+              <div class="ridge-side-lip"></div>
+            </div>
+            <div class="ridge-base-stand"></div>
+          </div>
+        </div>
+
+        <div class="showcase-controls">
+          <div class="control-group">
+            <label>Chassis Finish ($0)</label>
+            <div class="toggle-row">
+              <button type="button" class="chip-btn active" onclick="setPreviewColor('chalk', 'Chalk White', this)">Chalk White</button>
+              <button type="button" class="chip-btn" onclick="setPreviewColor('black', 'Matte Black', this)">Matte Black</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Orientation ($0)</label>
+            <div class="toggle-row">
+              <button type="button" class="chip-btn active" onclick="setPreviewOrient('vertical', 'Vertical', this)">Vertical Stand</button>
+              <button type="button" class="chip-btn" onclick="setPreviewOrient('horizontal', 'Horizontal', this)">Horizontal Feet</button>
+            </div>
+          </div>
+
+          <div class="led-swatches">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Decky Loader Front LED Bar:</span>
+            <div class="swatch-list">
+              <button type="button" class="swatch active" style="background:#38bdf8;" title="Bazzite Cyan" onclick="setLed('#38bdf8', this)"></button>
+              <button type="button" class="swatch" style="background:#a855f7;" title="Quantum Violet" onclick="setLed('#a855f7', this)"></button>
+              <button type="button" class="swatch" style="background:#22c55e;" title="Console Green" onclick="setLed('#22c55e', this)"></button>
+              <button type="button" class="swatch" style="background:#f97316;" title="Amber Glow" onclick="setLed('#f97316', this)"></button>
+              <button type="button" class="swatch" style="background:#ffffff;" title="Pure White" onclick="setLed('#ffffff', this)"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+</section>
+
+<!-- Dedicated Bazzite & SteamOS Section -->
+<section id="bazzite">
+  <div class="os-showcase">
+    <div>
+      <div class="os-badge-row">
+        <span class="os-chip">Bazzite Desktop/HTPC Pre-Installed</span>
+        <span class="os-chip blue">Active DP 1.4 &rarr; HDMI 2.1 CEC</span>
+      </div>
+      <h2 style="font-size:2rem; font-weight:800; line-height:1.2; margin-bottom:1rem;">
+        Living-Room Console Ease.<br>Full PC Freedom Underneath.
+      </h2>
+      <p style="color:var(--text-muted); margin-bottom:1.5rem;">
+        Every DUO ships pre-configured inside the <strong>Fractal Design Ridge</strong> with the tuned <strong>Bazzite Desktop/HTPC</strong> image (AMD or Intel), booting straight into Steam Gaming Mode with our recessed <strong>65mm GPU setback bracket</strong> and active <strong>4K@120Hz HDMI 2.1 CEC adapter</strong> so your TV powers on and switches inputs automatically.
+      </p>
+      <a href="#configure" class="btn-outline">Customize Your DUO</a>
+    </div>
+
+    <div class="os-feature-grid">
+      <div class="os-card">
+        <h4>&#127918; Steam Gaming Mode Boot</h4>
+        <p>Powers straight into a 4K controller-first console UI. Navigate your library from the couch with any wireless gamepad.</p>
+      </div>
+      <div class="os-card">
+        <h4>&#128250; 4K@120Hz HDMI-CEC Mod</h4>
+        <p>Recessed 65mm PETG bracket houses an active DP 1.4 to HDMI 2.1 adapter for clean flush rear HDMI output and TV auto-wake.</p>
+      </div>
+      <div class="os-card">
+        <h4>&#9889; 2.4GHz Instant-Wake Ready</h4>
+        <p>Add our pre-paired 8BitDo Ultimate 2.4G bundle configured in udev to wake your DUO from sleep with a single controller press.</p>
+      </div>
+      <div class="os-card">
+        <h4>&#128421;&#65039; One-Click Desktop Mode</h4>
+        <p>Switch to a full Linux desktop anytime for Heroic (Epic/GOG), Lutris, EmuDeck, Discord, mods, or everyday PC apps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lineup Section -->
+<section id="lineup">
+  <div class="section-header">
+    <h2>Three Tiers. All-In Out-the-Door Pricing.</h2>
+    <p>Every build is housed in the Fractal Design Ridge (12.6L) and includes a $125 assembly &amp; thermal test fee, Bazzite HTPC OS, and our custom HDMI 2.1 CEC setback mod.</p>
+  </div>
+
+  <div class="tier-grid">
+    <!-- DUO Lite -->
+    <div class="tier-card">
+      <div class="tier-name">DUO Lite</div>
+      <div class="tier-target">1080p High / Ultra (60&ndash;90+ FPS)</div>
+      <div class="tier-price">$750 <span>Total</span></div>
+      <div class="tier-breakdown">~$625 Parts + $125 Build Fee</div>
+      <ul class="spec-list">
+        <li><span class="label">Chassis</span><span class="val">Fractal Design Ridge (12.6L)</span></li>
+        <li><span class="label">Platform</span><span class="val">AMD AM4 (DDR4 / PCIe 4.0)</span></li>
+        <li><span class="label">CPU</span><span class="val">Ryzen 5 5500 (6C/12T)</span></li>
+        <li><span class="label">GPU</span><span class="val">RTX 3060 12GB (Dual-Fan)</span></li>
+        <li><span class="label">Memory</span><span class="val">16GB DDR4-3200 CL16</span></li>
+        <li><span class="label">Storage</span><span class="val">512GB&ndash;1TB PCIe NVMe SSD</span></li>
+        <li><span class="label">PSU</span><span class="val">550W&ndash;600W 80+ Bronze/Gold SFX</span></li>
+      </ul>
+      <button class="btn-outline" style="width:100%" onclick="selectModel('lite', true)">Select DUO Lite</button>
+    </div>
+
+    <!-- DUO Basic -->
+    <div class="tier-card featured">
+      <div class="popular-badge">BEST VALUE</div>
+      <div class="tier-name">DUO Basic</div>
+      <div class="tier-target">1080p Ultra / 1440p High (60&ndash;100 FPS)</div>
+      <div class="tier-price">$1,000 <span>Total</span></div>
+      <div class="tier-breakdown">~$875 Parts + $125 Build Fee</div>
+      <ul class="spec-list">
+        <li><span class="label">Chassis</span><span class="val">Fractal Design Ridge (12.6L)</span></li>
+        <li><span class="label">Platform</span><span class="val">AMD AM4 (DDR4 / PCIe 4.0)</span></li>
+        <li><span class="label">CPU</span><span class="val">Ryzen 5 5600 (6C/12T)</span></li>
+        <li><span class="label">GPU</span><span class="val">Intel Arc B580 12GB OC</span></li>
+        <li><span class="label">Memory</span><span class="val">16GB DDR4-3200 CL16</span></li>
+        <li><span class="label">Storage</span><span class="val">1TB PCIe 4.0 NVMe SSD</span></li>
+        <li><span class="label">PSU</span><span class="val">650W 80+ Gold Modular SFX</span></li>
+      </ul>
+      <button class="btn-primary" style="width:100%" onclick="selectModel('basic', true)">Select DUO Basic</button>
+    </div>
+
+    <!-- DUO Pro -->
+    <div class="tier-card">
+      <div class="tier-name">DUO Pro</div>
+      <div class="tier-target">1440p Ultra Native / 4K Upscaled (FSR)</div>
+      <div class="tier-price">$1,250 <span>Total</span></div>
+      <div class="tier-breakdown">~$1,125 Parts + $125 Build Fee</div>
+      <ul class="spec-list">
+        <li><span class="label">Chassis</span><span class="val">Fractal Design Ridge (12.6L)</span></li>
+        <li><span class="label">Platform</span><span class="val">AMD AM5 (DDR5 / PCIe 5.0)</span></li>
+        <li><span class="label">CPU</span><span class="val">Ryzen 5 7500F (6C/12T, Zen 4)</span></li>
+        <li><span class="label">GPU</span><span class="val">AMD Radeon RX 9060 XT 16GB</span></li>
+        <li><span class="label">Memory</span><span class="val">32GB DDR5-6000 Low-Profile</span></li>
+        <li><span class="label">Storage</span><span class="val">1TB&ndash;2TB PCIe 4.0 NVMe SSD</span></li>
+        <li><span class="label">Cooler / PSU</span><span class="val">AXP90-X53 Copper / 650&ndash;750W Gold</span></li>
+      </ul>
+      <button class="btn-outline" style="width:100%" onclick="selectModel('pro', true)">Select DUO Pro</button>
+    </div>
+  </div>
+</section>
+
+<!-- Estimated Game Benchmarks Section -->
+<section id="benchmarks">
+  <div class="section-header">
+    <h2>Estimated Game Benchmarks</h2>
+    <p>Real-world average frame rates across popular living-room &amp; AAA titles at High/Ultra settings (Native rasterization without frame generation).</p>
+  </div>
+
+  <div class="bench-controls">
+    <div class="toggle-group">
+      <button class="toggle-btn active" id="bench-res-1080" onclick="setBenchRes('1080p')">1080p Full HD (High / Ultra)</button>
+      <button class="toggle-btn" id="bench-res-1440" onclick="setBenchRes('1440p')">1440p QHD (High / Ultra)</button>
+    </div>
+    <div style="display:flex; gap:1rem; font-size:0.8rem; color:var(--text-muted);">
+      <span><strong style="color:#60a5fa;">&#9632;</strong> DUO Lite ($750)</span>
+      <span><strong style="color:#34d399;">&#9632;</strong> DUO Basic ($1,000)</span>
+      <span><strong style="color:#a78bfa;">&#9632;</strong> DUO Pro ($1,250)</span>
+    </div>
+  </div>
+
+  <div class="bench-grid" id="bench-grid"></div>
+
+  <p class="bench-note">
+    * Estimated average FPS based on Ryzen 5 5500 + RTX 3060 12GB (Lite), Ryzen 5 5600 + Intel Arc B580 12GB (Basic), and Ryzen 5 7500F + AMD Radeon RX 9060 XT 16GB (Pro) running on Bazzite / SteamOS Proton. Enabling FSR 4 or XeSS Quality boosts 1440p and 4K TV frame rates by an additional 25&ndash;45%.
+  </p>
+</section>
+
+<!-- Full Component Breakdown Table -->
+<section id="specs">
+  <div class="section-header">
+    <h2>Full Component &amp; Parts Sheet</h2>
+    <p>Standard off-the-shelf Mini-ITX hardware with precision fitment engineering inside the Fractal Design Ridge (12.6L).</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>DUO Lite &mdash; $750 Total<br><span style="font-weight:400; font-size:0.8rem; color:#9ca3af;">~$625 Parts + $125 Build Fee</span></th>
+          <th>DUO Basic &mdash; $1,000 Total<br><span style="font-weight:400; font-size:0.8rem; color:#9ca3af;">~$875 Parts + $125 Build Fee</span></th>
+          <th>DUO Pro &mdash; $1,250 Total<br><span style="font-weight:400; font-size:0.8rem; color:#9ca3af;">~$1,125 Parts + $125 Build Fee</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Chassis</td>
+          <td colspan="3">Fractal Design Ridge (12.6L, Matte Black or Chalk White, PCIe 4.0 Riser + 2&times; 140mm PWM Fans)</td>
+        </tr>
+        <tr>
+          <td>Platform</td>
+          <td>AMD AM4 (DDR4 / PCIe 4.0)</td>
+          <td>AMD AM4 (DDR4 / PCIe 4.0)</td>
+          <td>AMD AM5 (DDR5 / PCIe 5.0)</td>
+        </tr>
+        <tr>
+          <td>CPU (No iGPU)</td>
+          <td>AMD Ryzen 5 5500 (6-Core / 12-Thread)</td>
+          <td>AMD Ryzen 5 5600 (6-Core / 12-Thread)</td>
+          <td>AMD Ryzen 5 7500F (6-Core / 12-Thread, Zen 4)</td>
+        </tr>
+        <tr>
+          <td>CPU Cooler</td>
+          <td>AMD Wraith Stealth (54mm Stock)</td>
+          <td>AMD Wraith Stealth (54mm Stock)</td>
+          <td>Thermalright AXP90-X53 Full Copper (53mm)</td>
+        </tr>
+        <tr>
+          <td>Motherboard</td>
+          <td>ASRock B550M-ITX/ac (Mini-ITX, Wi-Fi / BT)</td>
+          <td>ASRock B550M-ITX/ac (Mini-ITX, Wi-Fi / BT)</td>
+          <td>ASRock B650I Lightning WiFi (Mini-ITX, Wi-Fi 6E / BT)</td>
+        </tr>
+        <tr>
+          <td>Memory (RAM)</td>
+          <td>16GB (2&times;8GB) DDR4-3200 CL16 (Low-Profile)</td>
+          <td>16GB (2&times;8GB) DDR4-3200 CL16 (Low-Profile)</td>
+          <td>32GB (2&times;16GB) DDR5-6000 (Low-Profile)</td>
+        </tr>
+        <tr>
+          <td>Graphics Card<br><span style="font-weight:400; font-size:0.78rem;">(Max Length &le;270mm)</span></td>
+          <td>RTX 3060 12GB (Dual-Fan)</td>
+          <td>ASRock Intel Arc B580 Challenger 12GB OC (249mm, 2-Slot)</td>
+          <td>AMD Radeon RX 9060 XT 16GB (Dual-Fan &le;270mm)</td>
+        </tr>
+        <tr>
+          <td>Storage (SSD)</td>
+          <td>512GB&ndash;1TB M.2 2280 PCIe 3.0/4.0 NVMe SSD</td>
+          <td>1TB M.2 2280 PCIe 4.0 NVMe SSD</td>
+          <td>1TB&ndash;2TB M.2 2280 PCIe 4.0 NVMe SSD</td>
+        </tr>
+        <tr>
+          <td>Power Supply</td>
+          <td>550W&ndash;600W 80+ Bronze/Gold SFX (100mm)</td>
+          <td>650W 80+ Gold Fully Modular SFX (100mm)</td>
+          <td>650W&ndash;750W 80+ Gold Fully Modular SFX (100mm)</td>
+        </tr>
+        <tr>
+          <td>CEC &amp; Setback Mod</td>
+          <td colspan="3">UGREEN 8K@60Hz / 4K@120Hz Active DP 1.4 to HDMI 2.1 Adapter + PETG 65mm GPU Setback Bracket &amp; Rear HDMI Slot Cover</td>
+        </tr>
+        <tr>
+          <td>Operating System</td>
+          <td>Bazzite Desktop/HTPC (AMD Image, Steam Gaming Mode)</td>
+          <td>Bazzite Desktop/HTPC (Intel Image, Steam Gaming Mode)</td>
+          <td>Bazzite Desktop/HTPC (AMD Image, Steam Gaming Mode)</td>
+        </tr>
+        <tr>
+          <td>Gaming Target</td>
+          <td>1080p High/Ultra (60&ndash;90+ FPS)</td>
+          <td>1080p Ultra / 1440p High (60&ndash;100 FPS)</td>
+          <td>1440p Ultra Native / 4K Upscaled (FSR)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Builder Fitment Checkpoints -->
+  <div class="checkpoint-grid">
+    <div class="checkpoint-card">
+      <strong>GPU Length Limit (&le;270mm)</strong>
+      <span>The Fractal Design Ridge supports up to 335mm GPUs; subtracting our 65mm recessed setback bracket leaves 270mm max for compact dual-fan cards.</span>
+    </div>
+    <div class="checkpoint-card">
+      <strong>100mm SFX PSU Form Factor</strong>
+      <span>Built exclusively with standard 100mm-depth SFX power supplies so modular cables route cleanly without interfering with the GPU chamber.</span>
+    </div>
+    <div class="checkpoint-card">
+      <strong>Foolproof Rear I/O</strong>
+      <span>Ryzen 5 5500, 5600, and 7500F lack integrated graphics&mdash;we cap dead motherboard HDMI/DP ports with silicone plugs so you only use the active CEC HDMI port.</span>
+    </div>
+  </div>
+</section>
+
+<!-- Optional Customizations & Add-Ons -->
+<section id="addons">
+  <div class="section-header">
+    <h2>Optional Customizations &amp; Add-Ons</h2>
+    <p>Tailor your storage, acoustics, and living-room controller wake setup before assembly.</p>
+  </div>
+
+  <div class="addon-grid">
+    <div class="info-card">
+      <span class="tag">+$80</span>
+      <h4>2TB NVMe Storage Upgrade</h4>
+      <p>Swaps the primary M.2 drive to a 2TB PCIe 4.0 NVMe SSD (or adds a secondary 2.5" SATA SSD in the Fractal Design Ridge drive mount).</p>
+    </div>
+    <div class="info-card">
+      <span class="tag">+$45 (Included on Pro)</span>
+      <h4>Whisper-Quiet Cooler Upgrade</h4>
+      <p>Upgrades the Lite/Basic stock AMD Wraith Stealth to the Thermalright AXP90-X53 Full Copper low-profile cooler.</p>
+    </div>
+    <div class="info-card">
+      <span class="tag">+$55</span>
+      <h4>2.4GHz Instant-Wake Bundle</h4>
+      <p>Includes a pre-paired 8BitDo Ultimate 2.4G controller + USB dongle configured in udev for instant console-style wake from sleep.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Configurator -->
+<section id="configure">
+  <div class="section-header">
+    <h2>Build &amp; Reserve Your DUO</h2>
+    <p>Select your tier, Fractal Design Ridge finish, stance, and optional upgrades to calculate your all-in out-the-door price.</p>
+  </div>
+
+  <div class="configurator-box">
+    <div>
+      <div class="config-group">
+        <h3>1. Choose Your DUO Tier</h3>
+        <div class="option-grid-3">
+          <div class="option-card" id="opt-lite" onclick="selectModel('lite', false)">
+            <div class="opt-title">DUO Lite</div>
+            <div class="opt-sub">$750 &bull; Ryzen 5 5500 + RTX 3060</div>
+          </div>
+          <div class="option-card selected" id="opt-basic" onclick="selectModel('basic', false)">
+            <div class="opt-title">DUO Basic</div>
+            <div class="opt-sub">$1,000 &bull; Ryzen 5 5600 + Arc B580</div>
+          </div>
+          <div class="option-card" id="opt-pro" onclick="selectModel('pro', false)">
+            <div class="opt-title">DUO Pro</div>
+            <div class="opt-sub">$1,250 &bull; Ryzen 5 7500F + RX 9060 XT 16GB</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <h3>2. Fractal Design Ridge Color &amp; Orientation (Included &mdash; $0)</h3>
+        <div class="option-grid-2" style="margin-bottom:0.75rem;">
+          <div class="option-card selected" id="finish-black" onclick="selectFinish('Black')">
+            <div class="opt-title">Matte Black</div>
+            <div class="opt-sub">Fractal Design Ridge Black chassis</div>
+          </div>
+          <div class="option-card" id="finish-white" onclick="selectFinish('White')">
+            <div class="opt-title">Chalk White</div>
+            <div class="opt-sub">Fractal Design Ridge White chassis</div>
+          </div>
+        </div>
+        <div class="option-grid-2">
+          <div class="option-card selected" id="orient-vertical" onclick="setOrientation('vertical')">
+            <div class="opt-title">Vertical Tower Stand</div>
+            <div class="opt-sub">Pre-installed upright Ridge stand</div>
+          </div>
+          <div class="option-card" id="orient-horizontal" onclick="setOrientation('horizontal')">
+            <div class="opt-title">Horizontal Media Feet</div>
+            <div class="opt-sub">Pre-installed low-profile Ridge feet</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-group">
+        <h3>3. Optional Customer Customizations</h3>
+        <label class="addon-item">
+          <div style="display:flex; align-items:center;">
+            <input type="checkbox" id="chk-ssd" onchange="updateSummary()">
+            <div>
+              <span>2TB NVMe Storage Upgrade</span>
+              <span class="addon-sub">Swap primary M.2 drive to 2TB PCIe 4.0 NVMe</span>
+            </div>
+          </div>
+          <strong>+$80</strong>
+        </label>
+
+        <label class="addon-item" id="cooler-addon-row">
+          <div style="display:flex; align-items:center;">
+            <input type="checkbox" id="chk-cooler" onchange="updateSummary()">
+            <div>
+              <span>Whisper-Quiet Cooler Upgrade (AXP90-X53 Full Copper)</span>
+              <span class="addon-sub" id="cooler-addon-note">Upgrades Lite/Basic Wraith Stealth (already standard on Pro)</span>
+            </div>
+          </div>
+          <strong id="cooler-addon-price">+$45</strong>
+        </label>
+
+        <label class="addon-item">
+          <div style="display:flex; align-items:center;">
+            <input type="checkbox" id="chk-wake" onchange="updateSummary()">
+            <div>
+              <span>2.4GHz Instant-Wake Bundle</span>
+              <span class="addon-sub">Pre-paired 8BitDo Ultimate 2.4G controller + udev sleep-wake dongle</span>
+            </div>
+          </div>
+          <strong>+$55</strong>
+        </label>
+      </div>
+    </div>
+
+    <div class="summary-panel">
+      <div>
+        <h3 style="margin-bottom:0.25rem;">Your DUO Build Summary</h3>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:1.25rem;">Includes $125 assembly fee, 65mm GPU setback mod, 4K@120Hz CEC adapter &amp; Bazzite HTPC.</p>
+        <div id="summary-lines"></div>
+      </div>
+
+      <div>
+        <div class="summary-total">
+          <span style="font-weight:700;">All-In Total</span>
+          <span class="price" id="total-price">$1,000</span>
+        </div>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin: 0.6rem 0 1.25rem;">
+          Out-the-door pricing &bull; Built &amp; stress-tested by Quantum Hardware.
+        </p>
+        <button class="btn-primary" style="width:100%;" onclick="submitBuild()">Request Build Slot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>DUO by Quantum Hardware</strong> &mdash; Don't Pick a Side.</p>
+  <p style="margin-top:0.4rem;">Slim Living-Room Bazzite Consoles &bull; Built in the Fractal Design Ridge (12.6L)</p>
+</footer>
+
+<script>
+  const models = {
+    lite: {
+      name: 'DUO Lite',
+      shortName: 'LITE',
+      price: 750,
+      partsBreakdown: '~$625 Parts + $125 Build Fee',
+      cpu: 'Ryzen 5 5500',
+      gpu: 'RTX 3060 12GB',
+      gpuFull: 'RTX 3060 12GB (Dual-Fan)',
+      ram: '16GB DDR4-3200 CL16',
+      storage: '512GB–1TB PCIe NVMe',
+      os: 'Bazzite HTPC (AMD Image)'
+    },
+    basic: {
+      name: 'DUO Basic',
+      shortName: 'BASIC',
+      price: 1000,
+      partsBreakdown: '~$875 Parts + $125 Build Fee',
+      cpu: 'Ryzen 5 5600',
+      gpu: 'Arc B580 12GB',
+      gpuFull: 'Intel Arc B580 Challenger 12GB OC',
+      ram: '16GB DDR4-3200 CL16',
+      storage: '1TB PCIe 4.0 NVMe',
+      os: 'Bazzite HTPC (Intel Image)'
+    },
+    pro: {
+      name: 'DUO Pro',
+      shortName: 'PRO',
+      price: 1250,
+      partsBreakdown: '~$1,125 Parts + $125 Build Fee',
+      cpu: 'Ryzen 5 7500F',
+      gpu: 'RX 9060 XT 16GB',
+      gpuFull: 'AMD Radeon RX 9060 XT 16GB (Dual-Fan)',
+      ram: '32GB DDR5-6000',
+      storage: '1TB–2TB PCIe 4.0 NVMe',
+      os: 'Bazzite HTPC (AMD Image)'
+    }
+  };
+
+  const benchmarkData = {
+    '1080p': [
+      { game: 'Cyberpunk 2077', preset: '1080p High (No RT)', lite: 68, basic: 84, pro: 115, max: 165 },
+      { game: 'Baldur’s Gate 3', preset: '1080p Ultra', lite: 82, basic: 98, pro: 135, max: 165 },
+      { game: 'Elden Ring', preset: '1080p Maximum (60 FPS Cap*)', lite: 60, basic: 60, pro: 60, max: 165, note: 'Locked 60 FPS engine cap' },
+      { game: 'Helldivers 2', preset: '1080p High', lite: 66, basic: 80, pro: 112, max: 165 },
+      { game: 'God of War Ragnarök', preset: '1080p High', lite: 88, basic: 105, pro: 142, max: 165 },
+      { game: 'Forza Horizon 5', preset: '1080p Extreme', lite: 96, basic: 118, pro: 155, max: 165 }
+    ],
+    '1440p': [
+      { game: 'Cyberpunk 2077', preset: '1440p High (Native)', lite: 44, basic: 58, pro: 81, max: 125 },
+      { game: 'Baldur’s Gate 3', preset: '1440p Ultra', lite: 61, basic: 76, pro: 108, max: 125 },
+      { game: 'Elden Ring', preset: '1440p High', lite: 56, basic: 60, pro: 60, max: 125, note: '60 FPS engine cap' },
+      { game: 'Helldivers 2', preset: '1440p High', lite: 46, basic: 61, pro: 85, max: 125 },
+      { game: 'God of War Ragnarök', preset: '1440p High', lite: 62, basic: 78, pro: 106, max: 125 },
+      { game: 'Forza Horizon 5', preset: '1440p Extreme', lite: 72, basic: 92, pro: 122, max: 125 }
+    ]
+  };
+
+    let previewColorLabel = "Chalk White";
+    let previewOrientLabel = "Vertical";
+
+    function updateStageLabel() {
+      document.getElementById("stageLabel").textContent =
+        `Fractal Design Ridge • ${previewColorLabel} • ${previewOrientLabel}`;
+    }
+
+    function setPreviewColor(color, label, btn) {
+      const chassis = document.getElementById("chassisPreview");
+      chassis.classList.remove("chalk", "black");
+      chassis.classList.add(color);
+      previewColorLabel = label;
+      updateStageLabel();
+      btn.parentElement.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function setPreviewOrient(orient, label, btn) {
+      const chassis = document.getElementById("chassisPreview");
+      chassis.classList.remove("vertical", "horizontal");
+      chassis.classList.add(orient);
+      previewOrientLabel = label;
+      updateStageLabel();
+      btn.parentElement.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function setLed(hex, btn) {
+      document.getElementById("chassisPreview").style.setProperty("--led-color", hex);
+      document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+  let currentModel = 'basic';
+  let currentFinish = 'Black';
+  let currentOrientation = 'vertical';
+  let currentBenchRes = '1080p';
+
+  function renderBenchmarks() {
+    const grid = document.getElementById('bench-grid');
+    const items = benchmarkData[currentBenchRes];
+    document.getElementById('bench-res-1080').classList.toggle('active', currentBenchRes === '1080p');
+    document.getElementById('bench-res-1440').classList.toggle('active', currentBenchRes === '1440p');
+
+    grid.innerHTML = items.map(item => {
+      const wLite = Math.min(100, Math.round((item.lite / item.max) * 100));
+      const wBasic = Math.min(100, Math.round((item.basic / item.max) * 100));
+      const wPro = Math.min(100, Math.round((item.pro / item.max) * 100));
+      const capTag = item.note ? ` • ${item.note}` : '';
+      return `
+        <div class="bench-card">
+          <div class="bench-card-top">
+            <span class="bench-game">${item.game}</span>
+            <span class="bench-preset">${item.preset}${capTag}</span>
+          </div>
+          <div class="bench-row">
+            <div class="bench-row-head">
+              <span class="bench-tier-label">DUO Lite (RTX 3060 12GB)</span>
+              <span class="bench-fps">~${item.lite} FPS</span>
+            </div>
+            <div class="bench-track"><div class="bench-fill fill-lite" style="width:${wLite}%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-row-head">
+              <span class="bench-tier-label">DUO Basic (Arc B580 12GB)</span>
+              <span class="bench-fps">~${item.basic} FPS</span>
+            </div>
+            <div class="bench-track"><div class="bench-fill fill-basic" style="width:${wBasic}%"></div></div>
+          </div>
+          <div class="bench-row">
+            <div class="bench-row-head">
+              <span class="bench-tier-label">DUO Pro (RX 9060 XT 16GB)</span>
+              <span class="bench-fps">~${item.pro} FPS</span>
+            </div>
+            <div class="bench-track"><div class="bench-fill fill-pro" style="width:${wPro}%"></div></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function setBenchRes(res) {
+    currentBenchRes = res;
+    renderBenchmarks();
+  }
+
+  function setOrientation(mode) {
+    currentOrientation = mode;
+    document.getElementById('orient-vertical').classList.toggle('selected', mode === 'vertical');
+    document.getElementById('orient-horizontal').classList.toggle('selected', mode === 'horizontal');
+    updateSummary();
+  }
+
+  function selectModel(key, shouldScroll) {
+    currentModel = key;
+    ['lite', 'basic', 'pro'].forEach(m => {
+      document.getElementById('opt-' + m).classList.toggle('selected', m === key);
+    });
+    updateSummary();
+    if (shouldScroll) {
+      document.getElementById('configure').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function selectFinish(finish) {
+    currentFinish = finish;
+    document.getElementById('finish-black').classList.toggle('selected', finish === 'Black');
+    document.getElementById('finish-white').classList.toggle('selected', finish === 'White');
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const m = models[currentModel];
+    const finishLabel = currentFinish === 'White' ? 'Chalk White' : 'Matte Black';
+    const orientLabel = currentOrientation === 'vertical' ? 'Vertical Stand' : 'Horizontal Media Feet';
+    let total = m.price;
+
+    const chkCooler = document.getElementById('chk-cooler');
+    const coolerPriceEl = document.getElementById('cooler-addon-price');
+    const coolerNoteEl = document.getElementById('cooler-addon-note');
+    if (currentModel === 'pro') {
+      chkCooler.checked = false;
+      chkCooler.disabled = true;
+      coolerPriceEl.textContent = 'Included';
+      coolerNoteEl.textContent = 'Thermalright AXP90-X53 Full Copper is already standard on DUO Pro';
+    } else {
+      chkCooler.disabled = false;
+      coolerPriceEl.textContent = '+$45';
+      coolerNoteEl.textContent = 'Upgrade stock AMD Wraith Stealth to Thermalright AXP90-X53 Full Copper';
+    }
+
+    const storageDisplay = document.getElementById('chk-ssd').checked ? '2TB PCIe 4.0 NVMe SSD' : m.storage;
+
+    let linesHtml = `
+      <div class="summary-line"><span>Base System (${m.name})</span><strong>$${m.price.toLocaleString()}</strong></div>
+      <div class="summary-line"><span>Pricing Split</span><span>${m.partsBreakdown}</span></div>
+      <div class="summary-line"><span>Chassis</span><span>Fractal Design Ridge (${finishLabel}, ${orientLabel})</span></div>
+      <div class="summary-line"><span>CPU / GPU</span><span>${m.cpu} / ${m.gpuFull}</span></div>
+      <div class="summary-line"><span>RAM / Storage</span><span>${m.ram} / ${storageDisplay}</span></div>
+      <div class="summary-line"><span>OS &amp; CEC Mod</span><span>${m.os} + 65mm HDMI 2.1</span></div>
+    `;
+
+    if (document.getElementById('chk-ssd').checked) {
+      total += 80;
+      linesHtml += `<div class="summary-line"><span>+ 2TB NVMe Storage Upgrade</span><strong>+$80</strong></div>`;
+    }
+    if (chkCooler.checked && currentModel !== 'pro') {
+      total += 45;
+      linesHtml += `<div class="summary-line"><span>+ AXP90-X53 Full Copper Cooler</span><strong>+$45</strong></div>`;
+    }
+    if (document.getElementById('chk-wake').checked) {
+      total += 55;
+      linesHtml += `<div class="summary-line"><span>+ 2.4GHz Instant-Wake Bundle</span><strong>+$55</strong></div>`;
+    }
+
+    document.getElementById('summary-lines').innerHTML = linesHtml;
+    document.getElementById('total-price').textContent = '$' + total.toLocaleString();
+  }
+
+  function submitBuild() {
+    const m = models[currentModel];
+    const finishLabel = currentFinish === 'White' ? 'Chalk White' : 'Matte Black';
+    const orientLabel = currentOrientation === 'vertical' ? 'Vertical Stand' : 'Horizontal Media Feet';
+    const total = document.getElementById('total-price').textContent;
+    const subject = encodeURIComponent(`DUO Build Reservation: ${m.name} (${total})`);
+    const body = encodeURIComponent(
+      `Hi Quantum Hardware Team,
+
+I'd like to reserve a ${m.name} build:
+` +
+      `- Finish & Stance: Fractal Design Ridge (${finishLabel}, ${orientLabel})
+` +
+      `- Core Specs: ${m.cpu}, ${m.gpuFull}, ${m.ram}, ${m.storage}
+` +
+      `- Mod & OS: ${m.os} + 65mm GPU Setback & 4K@120Hz HDMI 2.1 CEC
+` +
+      `- All-In Total: ${total}
+
+Please let me know current build lead times!`
+    );
+    window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
+  }
+
+  renderBenchmarks();
+  updateSummary();
+</script>
+</body>
+</html>
